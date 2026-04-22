@@ -1,12 +1,22 @@
+<!-- Credits/Sources
+Urbanist Font: https://fonts.google.com/specimen/Urbanist?query=urbanist 
+BoxIcons: Icons obtained from Google ("https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css)
+BG Images: https://obmontessori.edu.ph/fairview
+Javascript from Sir Santos
+-->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
+
     <title>Q4 Seatwork 1</title>
-        <style>
+
+    <style>
         * {
             box-sizing: border-box;
             font-family: 'Urbanist', sans-serif;
@@ -25,7 +35,7 @@
             background-repeat: no-repeat;
             text-align: center;
         }
- 
+
         .container {
             display: flex;
             justify-content: center;
@@ -121,9 +131,10 @@
         }
     </style>
 </head>
+
 <body>
-    
-       <div class="container">
+
+    <div class="container">
         <form>
             <div class="header">
                 <i class='bx bxs-user'></i>
@@ -136,7 +147,7 @@
                 <input type="text" id="username" placeholder="Student1" required><br>
 
                 <label for="password">Password</label><br>
-                <input type="password" id="password" placeholder="104161087" required>
+                <input type="password" id="password" placeholder="Takis" required>
             </div>
 
             <div class="checkb">
@@ -153,12 +164,11 @@
         </form>
     </div>
 
-
     <script>
         let attempt_counter = 0;
-        
+
         // function format by Mr. Santos
-        function authenticate(){
+        function authenticate() {
 
             let username = document.getElementById("username").value;
             let password = document.getElementById("password").value;
@@ -166,10 +176,10 @@
             let granted = "Welcome " + username + "!";
             let denied = "Access denied. Account locked after 3 attempts!";
 
-        //declare variables for retrieving input field values and variables for granted and denied messages.
+            //declare variables for retrieving input field values and variables for granted and denied messages.
 
-        do {   
-                if (username === "Student1" && password === "104161087") {
+            do {
+                if (username === "Student1" && password === "Takis") {
                     alert(granted);
                     attempt_counter = 0; // reset after success
                     document.getElementById("display").innerHTML = "";
@@ -181,13 +191,14 @@
                         "Incorrect username and/or password. Attempt " + attempt_counter + " of 3 ";
                 }
 
-            } while (false); 
+            } while (false);
 
             if (attempt_counter >= 3) {
                 alert(denied);
                 document.getElementById("loginBTN").disabled = true; // lock button
             }
-}
+        }
     </script>
+
 </body>
 </html>
