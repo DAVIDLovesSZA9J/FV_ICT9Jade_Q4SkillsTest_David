@@ -18,7 +18,7 @@
             align-items: center;
             min-height: 100vh;
             margin: 0;
-            background-image: url(https://i.pinimg.com/1200x/38/ef/d3/38efd3ebafb2d79ff75c09c233a2f634.jpg);
+            background-image: url(BG.png);
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -53,7 +53,7 @@
 
         .header i {
             font-size: 70px;
-            color: rgb(249,130,46);
+            color: rgb(146, 176, 58);
             padding-bottom: 10px;
         }
 
@@ -107,10 +107,17 @@
             padding: 10px;
             border-radius: 10px;
             border: none;
-            background-color: rgb(249,130,46);
+            background-color: rgb(146, 176, 58);
             color: white;
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.484);
             cursor: pointer;
             font-size: 16px;
+            font-weight: 700;
+        }
+
+        .footer button:disabled {
+            background-color: rgb(89, 102, 49);
+            cursor: not-allowed;
         }
     </style>
 </head>
@@ -120,16 +127,16 @@
         <form>
             <div class="header">
                 <i class='bx bxs-user'></i>
-                <h1>Log In</h1>
-                <p>Log in to access your existing account!</p>
+                <h1>OBMC Log In</h1>
+                <p>Log in to a current existing account to access <br>OBMC's Virtual Notebook!!</p>
             </div>
 
             <div class="inputs">
-                <label for="uname">Username</label><br>
-                <input type="text" id="uname" placeholder="SZAfan" required><br>
+                <label for="username">Username</label><br>
+                <input type="text" id="username" placeholder="Student1" required><br>
 
-                <label for="pwd">Password</label><br>
-                <input type="password" id="pwd" placeholder="SOS" required>
+                <label for="password">Password</label><br>
+                <input type="password" id="password" placeholder="104161087" required>
             </div>
 
             <div class="checkb">
@@ -148,10 +155,16 @@
 
 
     <script>
-        // start with function
-
+        let attempt_counter = 0;
         
-        function function_name(){
+        // function format by Mr. Santos
+        function authenticate(){
+
+            let username = document.getElementById("username").value;
+            let password = document.getElementById("password").value;
+
+            let granted = "Welcome " + username + "!";
+            let denied = "Access denied. Account locked after 3 attempts!";
 
         //declare variables for retrieving input field values and variables for granted and denied messages.
 
@@ -159,20 +172,20 @@
                 if (username === "Student1" && password === "104161087") {
                     alert(granted);
                     attempt_counter = 0; // reset after success
-                    document.getElementById("").innerHTML = "";
+                    document.getElementById("display").innerHTML = "";
                     window.location.href = "notebooks.html"; //go to second page
                     break; // stop loop
                 } else {
                     attempt_counter++;
-                    document.getElementById("").innerHTML =
+                    document.getElementById("display").innerHTML =
                         "Incorrect username and/or password. Attempt " + attempt_counter + " of 3 ";
                 }
 
             } while (false); 
 
             if (attempt_counter >= 3) {
-                alert();
-                document.getElementById("").disabled = true; // lock button
+                alert(denied);
+                document.getElementById("loginBTN").disabled = true; // lock button
             }
 }
     </script>
